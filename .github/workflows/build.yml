@@ -15,11 +15,10 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Build APK
-        working-directory: aps3e
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: aps3e-cell-apk
-          path: aps3e/app/build/outputs/apk/**/*.apk
+          path: app/build/outputs/apk/**/*.apk
