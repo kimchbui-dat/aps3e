@@ -2948,7 +2948,20 @@ u64 thread_ctrl::get_affinity_mask(thread_class group)
 		default:
 		case native_core_arrangement::generic:
 		{
-			return all_cores_mask;
+		if (thread_count == 8)
+{
+    switch (group)
+    {
+    case thread_class::ppu:
+        return 0b11000000 & all_cores_mask;
+    case thread_class::spu:
+        return 0b00111100 & all_cores_mask;
+    case thread_class::rsx:
+        return 0b10000000 & all_cores_mask;
+    default:
+        break;
+    }
+}	return all_cores_mask;
 		}
 		case native_core_arrangement::amd_ccx:
 		{
