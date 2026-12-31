@@ -1,1 +1,25 @@
-
+name: Build aPS3e Cell
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main2 ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build APK
+        working-directory: aps3e
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aps3e-cell-apk
+          path: aps3e/app/build/outputs/apk/**/*.apk
